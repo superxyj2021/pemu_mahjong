@@ -1,0 +1,51 @@
+//
+// pfbneo mahjong overlay layout config (示例: neruton)
+//
+// 坐标系: Switch 屏幕 1280x720, 左上角为原点 (0,0)。
+// 加载顺序: 优先读取与当前 ROM 同名的 <rom>.json; 不存在则回退到 parent ROM
+// 名的 <parent>.json (本文件); 仍不存在则使用代码内置布局 (样式不变)。
+// neruton 的克隆 (nerutona) 未单独配置时自动使用本文件。
+//
+// 字段说明:
+//   tile_width / tile_height   单张牌宽/高, 牌 A-M 与牌 N 共用 (A)
+//   row_x / row_y              牌 A-M 组的左上顶点坐标 (B)
+//   row_width / row_height     牌 A-M 组的总宽/总高
+//                              最左边 = 牌 A 的左, 最右边 = 牌 M 的右
+//                              13 张牌按等间隔排布 (B)
+//   row_offset_up / _down      牌 A-M 触摸区域在 Y 方向向上/向下额外扩展的像素 (B)
+//   n_x / n_y                  牌 N 的左上顶点坐标, 位置可特殊 (甚至另起一行) (C)
+//   n_offset_up / _down        牌 N 触摸区域在 Y 方向向上/向下额外扩展的像素 (C)
+//   marker_height              (可选) 牌底边圆角触摸标记条的高度, 缺省 5px;
+//                              宽度 = 单张牌宽, 圆角 = 高度的一半
+//
+// 触摸区域: 宽度 = 单张牌宽; 高度 = 单张牌高 + offset_up + offset_down。
+// 每张牌底边往下绘制 marker_height 高的圆角条, 宽度 = 单张牌宽, 标识触摸宽度;
+// 摇杆当前选中的牌将该圆角条换成菜单高亮蓝 (61,169,210)。
+//
+// neruton 数据:
+//   单牌 70x114; A-M 组左上 (175,576), 总宽高 925x114, offset 上0/下30;
+//   牌 N 左上 (1030,444), offset 上10/下10 —— 牌 N 在 A-M 的上一行。
+//   推导: 13 张牌宽 910, 余 15px 平分到 12 个间隔 = 1.25px/间隔。
+//         牌 A x=175 ... 牌 M x=1030 (右缘 1100); 牌 N x=1030 (右缘 1100)。
+//         A-M 触摸区 y = 576 .. 576+114+0+30 = 720;
+//         N   触摸区 y = 444-10 .. 444+114+10+10 = 568 (与 A-M 行不重叠)。
+//         圆角条: A-M y = 690 .. 695; N y = 558 .. 563。
+
+{
+    "tile_width": 70,
+    "tile_height": 114,
+
+    "row_x": 175,
+    "row_y": 576,
+    "row_width": 925,
+    "row_height": 114,
+    "row_offset_up": 0,
+    "row_offset_down": 30,
+
+    "n_x": 1030,
+    "n_y": 444,
+    "n_offset_up": 10,
+    "n_offset_down": 10,
+
+    "marker_height": 5
+}

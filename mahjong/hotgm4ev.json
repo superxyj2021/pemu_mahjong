@@ -1,0 +1,52 @@
+//
+// pfbneo mahjong overlay layout config (示例: hotgm4ev)
+//
+// 坐标系: Switch 屏幕 1280x720, 左上角为原点 (0,0)。
+// 加载顺序: 优先读取与当前 ROM 同名的 <rom>.json; 不存在则回退到 parent ROM
+// 名的 <parent>.json; 仍不存在则使用代码内置布局 (样式不变)。
+//
+// 字段说明:
+//   tile_width / tile_height   单张牌宽/高, 牌 A-M 与牌 N 共用 (A)
+//   row_x / row_y              牌 A-M 组的左上顶点坐标 (B)
+//   row_width / row_height     牌 A-M 组的总宽/总高
+//                              最左边 = 牌 A 的左, 最右边 = 牌 M 的右
+//                              13 张牌按等间隔排布 (B)
+//   row_offset_up / _down      牌 A-M 触摸区域在 Y 方向向上/向下额外扩展的像素 (B)
+//   n_x / n_y                  牌 N 的左上顶点坐标, 位置可特殊 (甚至另起一行) (C)
+//   n_offset_up / _down        牌 N 触摸区域在 Y 方向向上/向下额外扩展的像素 (C)
+//   marker_height              (可选) 牌底边圆角触摸标记条的高度, 缺省 5px;
+//                              宽度 = 单张牌宽, 圆角 = 高度的一半
+//
+// 触摸区域: 宽度 = 单张牌宽; 高度 = 单张牌高 + offset_up + offset_down。
+// 每张牌底边往下绘制 marker_height 高的圆角条, 宽度 = 单张牌宽, 标识触摸宽度;
+// 摇杆当前选中的牌将该圆角条换成菜单高亮蓝 (61,169,210)。
+//
+// hotgm4ev 数据:
+//   单牌 64x125; A-M 组左上 (156,580), 总宽高 875x125, offset 上0/下15;
+//   牌 N 左上 (1059,580), offset 上0/下15。
+//   推导: 13 张牌宽 832, 余 43px 平分到 12 个间隔 ≈ 3.583px/间隔
+//         (即牌间距 (875-64)/12 ≈ 67.583px)。
+//         牌 A x=156 ... 牌 M x=967 (右缘 1031); 牌 N x=1059 (右缘 1123)。
+//         牌底 y = 580+125 = 705, 距屏幕底(720)只剩 15px, 故 offset_down 取 15:
+//         触摸区 y = 580 .. 580+125+0+15 = 720; 圆角条 y = 705 .. 710。
+//   注: 本图为对局手牌行 (底部 13 张 = 牌 A-M, 右侧单独一张 = 摸牌 N),
+//       牌 A-M 与 N 同高同宽、同一行。
+
+{
+    "tile_width": 64,
+    "tile_height": 125,
+
+    "row_x": 156,
+    "row_y": 580,
+    "row_width": 875,
+    "row_height": 125,
+    "row_offset_up": 0,
+    "row_offset_down": 15,
+
+    "n_x": 1059,
+    "n_y": 580,
+    "n_offset_up": 0,
+    "n_offset_down": 15,
+
+    "marker_height": 5
+}
